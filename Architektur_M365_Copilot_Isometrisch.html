@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Animiertes, schematisches Architektur-Zielbild für Microsoft 365 Copilot und Governance.">
+  <title>Microsoft 365 Copilot – Architektur-Zielbild</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #071326;
+      color: #eef6ff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 28px clamp(16px, 4vw, 64px) 36px; }
+    main { max-width: 1680px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 18px; }
+    h1 { font-size: clamp(24px, 3vw, 38px); margin: 0 0 8px; }
+    p { color: #b6cee4; margin: 0; line-height: 1.55; }
+    .note { max-width: 410px; font-size: 13px; }
+    .frame { border: 1px solid #284965; border-radius: 20px; overflow: hidden; background: #0b1730; box-shadow: 0 24px 70px #0008; }
+    object { width: 100%; aspect-ratio: 8 / 5; display: block; }
+    .source { margin-top: 28px; padding: 22px; border: 1px solid #284965; border-radius: 16px; background: #0b1c31; }
+    .source h2 { margin: 0 0 8px; font-size: 20px; }
+    .source figure { margin: 18px 0 0; }
+    .source img { display: block; width: 100%; height: auto; border-radius: 10px; background: #fff; }
+    figcaption { margin-top: 8px; color: #9db8d0; font-size: 13px; }
+    footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 16px; font-size: 13px; }
+    a { color: #8bdcff; }
+    @media (max-width: 700px) {
+      header { display: block; }
+      .note { margin-top: 12px; }
+      object { aspect-ratio: 1 / 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Microsoft 365 Copilot</h1>
+        <p>Gesamtarchitektur für Governance und sicheren Datenzugriff</p>
+      </div>
+      <p class="note">Schematische Neuzeichnung. Gestrichelte Verbindungen und Erweiterungen sind Beispiele und müssen für den konkreten Tenant bestätigt werden.</p>
+    </header>
+    <div class="frame">
+      <object data="Architektur_M365_Copilot_Isometrisch.svg" type="image/svg+xml" aria-label="Animiertes Architektur-Zielbild">
+        <p>Die Grafik konnte nicht geladen werden. Öffne <a href="Architektur_M365_Copilot_Isometrisch.svg">die SVG-Datei direkt</a>.</p>
+      </object>
+    </div>
+    <section class="source" aria-labelledby="source-heading">
+      <h2 id="source-heading">Ursprüngliche Zeichnung der Microsoft-Umgebung</h2>
+      <p>Die handgezeichnete Vorlage bleibt als Referenz für die gemeinsame Architekturbetrachtung erhalten.</p>
+      <figure>
+        <a href="Architekturbild_Microsoft-Umgebung.png">
+          <img src="Architekturbild_Microsoft-Umgebung.png" alt="Originale handgezeichnete Architekturübersicht der Microsoft-Umgebung">
+        </a>
+        <figcaption>Originalzeichnung – unklare Beschriftungen werden im Seminar gemeinsam geklärt.</figcaption>
+      </figure>
+    </section>
+    <footer>
+      <p>Die Animation zeigt beispielhafte Informationsflüsse. Sie stellt keine tenant-spezifische Bestandsaufnahme dar.</p>
+      <p><a href="Architektur_M365_Copilot_Isometrisch.svg">SVG öffnen oder herunterladen</a></p>
+    </footer>
+  </main>
+</body>
+</html>

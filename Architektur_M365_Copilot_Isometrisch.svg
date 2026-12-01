@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+  <title id="title">Microsoft 365 Copilot – Gesamtarchitektur</title>
+  <desc id="description">Schematisches Zielbild für Microsoft 365 Copilot mit Entra ID, Microsoft Graph, Microsoft-365-Diensten, Purview und als tenantabhängig markierten Erweiterungen. Animierte Punkte zeigen beispielhafte Datenflüsse.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1730"/>
+      <stop offset="1" stop-color="#142b49"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#1b3455"/>
+      <stop offset="1" stop-color="#10243e"/>
+    </linearGradient>
+    <linearGradient id="copilot" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0878d1"/>
+      <stop offset="0.52" stop-color="#7656d6"/>
+      <stop offset="1" stop-color="#d34ba5"/>
+    </linearGradient>
+    <linearGradient id="platform" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c3b5b" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#142945" stop-opacity=".35"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="12" stdDeviation="13" flood-color="#020817" flood-opacity=".5"/>
+    </filter>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#9ec9ec" opacity=".14"/>
+    </pattern>
+    <style><![CDATA[
+      text { font-family: "Segoe UI", Arial, sans-serif; }
+      .motion { animation: breathe 3s ease-in-out infinite; }
+      .flow { fill: #72e3ff; filter: url(#glow); }
+      .flow.alt { fill: #c6a6ff; }
+      .card { fill: url(#tile); stroke: #52779c; stroke-width: 1.5; }
+      .title { fill: #f3f8ff; font-size: 30px; font-weight: 700; }
+      .subtitle { fill: #b6cee4; font-size: 15px; }
+      .node-title { fill: #f6f9ff; font-size: 18px; font-weight: 650; }
+      .node-copy { fill: #b8cce0; font-size: 13px; }
+      .small { fill: #c0d4e8; font-size: 12px; }
+      .label { fill: #8fe6fb; font-size: 12px; font-weight: 600; letter-spacing: .5px; }
+      @keyframes breathe { 0%,100% { opacity: .75; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .motion { animation: none; } }
+    ]]></style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#background)"/>
+  <rect width="1600" height="1000" fill="url(#dots)" opacity=".55"/>
+  <circle cx="1330" cy="135" r="210" fill="#285285" opacity=".12"/>
+  <circle cx="220" cy="820" r="260" fill="#4c3f91" opacity=".1"/>
+
+  <text x="78" y="72" class="title">Microsoft 365 Copilot</text>
+  <text x="80" y="104" class="subtitle">Governance, Identität und berechtigter Datenzugriff</text>
+  <g transform="translate(1210 54)">
+    <rect width="310" height="34" rx="17" fill="#183653" stroke="#416789"/>
+    <circle cx="18" cy="17" r="5" fill="#72e3ff"/>
+    <text x="33" y="22" class="small">Schematisch · Tenant-Konfiguration prüfen</text>
+  </g>
+
+  <!-- Architecture foundation -->
+  <g opacity=".95">
+    <polygon points="78,496 801,222 1524,496 801,843" fill="url(#platform)" stroke="#49749b" stroke-width="2"/>
+    <polygon points="78,496 801,222 1524,496 801,843" fill="url(#dots)" opacity=".5"/>
+    <path d="M 183 536 L 905 261 M 290 577 L 1012 303 M 397 618 L 1119 344 M 504 659 L 1226 385 M 611 700 L 1333 426 M 718 741 L 1440 467" stroke="#6ca1c9" stroke-opacity=".14"/>
+    <path d="M 252 430 L 975 778 M 405 372 L 1128 720 M 558 314 L 1281 662 M 711 256 L 1434 604" stroke="#6ca1c9" stroke-opacity=".14"/>
+  </g>
+
+  <!-- Governance perimeter -->
+  <path d="M 365 205 L 1380 205 L 1510 470 L 1380 800 L 365 800 L 258 520 Z" fill="#54c5e8" fill-opacity=".025" stroke="#68b8d5" stroke-width="2" stroke-dasharray="9 9"/>
+  <g transform="translate(405 188)">
+    <rect width="246" height="29" rx="14" fill="#15334d" stroke="#426981"/>
+    <text x="14" y="19" class="label">GOVERNANCE &amp; SCHUTZEBENE</text>
+  </g>
+
+  <!-- Connectors, drawn behind the nodes -->
+  <g fill="none" stroke-linecap="round">
+    <path id="p-identity" d="M 475 374 C 560 330, 617 310, 700 305" stroke="#71b4e8" stroke-width="3"/>
+    <path id="p-user" d="M 350 535 C 470 486, 550 385, 700 325" stroke="#71b4e8" stroke-width="3"/>
+    <path id="p-copilot-graph" d="M 820 365 L 820 450" stroke="#66d8ed" stroke-width="4"/>
+    <path id="p-graph-data" d="M 820 585 L 820 665" stroke="#66d8ed" stroke-width="4"/>
+    <path id="p-purview" d="M 1110 482 C 1050 500, 1010 520, 960 520" stroke="#b899ff" stroke-width="3" stroke-dasharray="7 7"/>
+    <path id="p-optional" d="M 1050 710 C 1100 710, 1128 710, 1180 710" stroke="#ffbd72" stroke-width="3" stroke-dasharray="8 8"/>
+  </g>
+  <g class="small">
+    <text x="528" y="342">Identität &amp; Richtlinien</text>
+    <text x="472" y="455">Benutzerkontext</text>
+    <text x="839" y="414">Prompt / Antwort</text>
+    <text x="839" y="633">berechtigter Inhalt</text>
+    <text x="1020" y="475">Schutz &amp; Nachweis</text>
+  </g>
+
+  <!-- Animated flow markers -->
+  <circle r="6" class="flow motion"><animateMotion dur="3.1s" repeatCount="indefinite" path="M 350 535 C 470 486, 550 385, 700 325"/></circle>
+  <circle r="5" class="flow alt motion"><animateMotion dur="2.7s" repeatCount="indefinite" path="M 820 585 L 820 665"/></circle>
+  <circle r="5" class="flow motion"><animateMotion dur="2.5s" repeatCount="indefinite" path="M 820 450 L 820 365"/></circle>
+  <circle r="5" class="flow alt motion"><animateMotion dur="3.8s" repeatCount="indefinite" path="M 1110 482 C 1050 500, 1010 520, 960 520"/></circle>
+
+  <!-- User -->
+  <g filter="url(#shadow)" transform="translate(94 466)">
+    <rect width="255" height="132" rx="18" class="card"/>
+    <circle cx="34" cy="35" r="19" fill="#1e5c83"/>
+    <circle cx="34" cy="30" r="6" fill="#d8efff"/>
+    <path d="M 22 47 Q 34 35 46 47" fill="none" stroke="#d8efff" stroke-width="3" stroke-linecap="round"/>
+    <text x="66" y="37" class="node-title">Mitarbeitende</text>
+    <text x="22" y="78" class="node-copy">Anmeldung · Prompt · Ergebnisprüfung</text>
+    <text x="22" y="104" class="small">Zugriff bleibt benutzergebunden</text>
+  </g>
+
+  <!-- Entra ID -->
+  <g filter="url(#shadow)" transform="translate(385 268)">
+    <rect width="250" height="132" rx="18" class="card"/>
+    <rect x="20" y="20" width="38" height="38" rx="10" fill="#126caa"/>
+    <path d="M 39 25 L 50 31 L 48 45 Q 39 54 30 45 L 28 31 Z" fill="none" stroke="#e2f5ff" stroke-width="2"/>
+    <text x="72" y="39" class="node-title">Microsoft Entra ID</text>
+    <text x="22" y="80" class="node-copy">Identitäten · Gruppen · Zugriff</text>
+    <text x="22" y="105" class="small">Authentifizierung &amp; Richtlinien</text>
+  </g>
+
+  <!-- Copilot -->
+  <g filter="url(#shadow)" transform="translate(690 228)">
+    <rect width="260" height="138" rx="20" fill="url(#copilot)" stroke="#c3a7ff" stroke-width="2"/>
+    <circle cx="38" cy="37" r="18" fill="#ffffff" fill-opacity=".17"/>
+    <path d="M 30 39 C 30 29 44 29 45 37 C 53 38 51 49 43 49 L 35 49 C 27 49 26 41 30 39 Z" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <text x="72" y="43" class="node-title">Microsoft 365 Copilot</text>
+    <text x="22" y="84" fill="#f3edff" font-size="13">Orchestrierung &amp; Antwortgenerierung</text>
+    <text x="22" y="111" fill="#ece3ff" font-size="12">Kein Ersatz für Berechtigungsprüfung</text>
+  </g>
+
+  <!-- Microsoft Graph -->
+  <g filter="url(#shadow)" transform="translate(690 450)">
+    <rect width="260" height="138" rx="18" class="card"/>
+    <circle cx="38" cy="38" r="18" fill="#087e8b"/>
+    <circle cx="31" cy="36" r="4" fill="#d9fbff"/>
+    <circle cx="44" cy="30" r="4" fill="#d9fbff"/>
+    <circle cx="45" cy="45" r="4" fill="#d9fbff"/>
+    <path d="M 34 34 L 41 31 M 34 39 L 42 44 M 44 34 L 45 41" stroke="#d9fbff" stroke-width="2"/>
+    <text x="72" y="43" class="node-title">Microsoft Graph</text>
+    <text x="22" y="83" class="node-copy">Kontext aus zulässigen Arbeitsinhalten</text>
+    <text x="22" y="108" class="small">Abhängig von Identität &amp; Berechtigungen</text>
+  </g>
+
+  <!-- Microsoft 365 workloads -->
+  <g filter="url(#shadow)" transform="translate(690 665)">
+    <rect width="260" height="146" rx="18" class="card"/>
+    <text x="22" y="35" class="node-title">Microsoft 365</text>
+    <g transform="translate(22 51)">
+      <rect width="98" height="27" rx="8" fill="#174c71" stroke="#4b8db5"/>
+      <text x="12" y="18" class="small">SharePoint</text>
+      <rect x="108" width="105" height="27" rx="8" fill="#174c71" stroke="#4b8db5"/>
+      <text x="120" y="18" class="small">OneDrive</text>
+      <rect y="36" width="98" height="27" rx="8" fill="#174c71" stroke="#4b8db5"/>
+      <text x="12" y="54" class="small">Teams</text>
+      <rect x="108" y="36" width="105" height="27" rx="8" fill="#174c71" stroke="#4b8db5"/>
+      <text x="120" y="54" class="small">Exchange</text>
+    </g>
+  </g>
+
+  <!-- Purview -->
+  <g filter="url(#shadow)" transform="translate(1100 405)">
+    <rect width="280" height="154" rx="18" class="card" stroke="#9e8be3"/>
+    <rect x="21" y="20" width="38" height="38" rx="10" fill="#634da7"/>
+    <path d="M 40 25 L 51 30 L 49 44 Q 40 54 31 44 L 29 30 Z" fill="none" stroke="#f0eaff" stroke-width="2"/>
+    <text x="72" y="40" class="node-title">Microsoft Purview</text>
+    <text x="22" y="82" class="node-copy">Informationsschutz · DLP · Aufbewahrung</text>
+    <text x="22" y="108" class="node-copy">Audit &amp; Compliance-Kontrollen</text>
+    <text x="22" y="134" class="small">Funktionen abhängig von Lizenz &amp; Konfiguration</text>
+  </g>
+
+  <!-- Optional systems / extensions -->
+  <g filter="url(#shadow)" transform="translate(1100 665)">
+    <rect width="300" height="125" rx="18" fill="#292a35" stroke="#d69c5c" stroke-width="1.5" stroke-dasharray="7 5"/>
+    <text x="22" y="36" class="node-title">Weitere Daten &amp; Erweiterungen</text>
+    <text x="22" y="68" class="node-copy">Fachsysteme · Agents · Connectors</text>
+    <text x="22" y="96" fill="#ffd69e" font-size="12">Beispiele – Verbindungen tenantabhängig prüfen</text>
+  </g>
+
+  <!-- Legend and security principle -->
+  <g transform="translate(78 900)">
+    <rect width="1444" height="58" rx="16" fill="#0b1c31" stroke="#355878"/>
+    <circle cx="28" cy="29" r="5" fill="#72e3ff"/>
+    <text x="43" y="34" class="small">Animierter Punkt: beispielhafter Informationsfluss</text>
+    <path d="M 390 29 H 440" stroke="#71b4e8" stroke-width="3"/>
+    <text x="452" y="34" class="small">Typischer Kernpfad</text>
+    <path d="M 640 29 H 690" stroke="#ffbd72" stroke-width="3" stroke-dasharray="8 7"/>
+    <text x="702" y="34" class="small">Optionale / zu bestätigende Verbindung</text>
+    <text x="1080" y="34" fill="#dcecff" font-size="13" font-weight="600">Grundsatz: Copilot nutzt bestehende Berechtigungen</text>
+  </g>
+  <text x="80" y="982" fill="#86a4bf" font-size="11">Zielbild zur Schulung, keine tenant-spezifische Bestandsaufnahme. Produktumfang und Kontrollen anhand der Microsoft-Dokumentation und der eigenen Lizenzierung verifizieren.</text>
+</svg>
